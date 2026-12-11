@@ -2,7 +2,7 @@
 
 ## Archive inventory
 
-The supplied ZIP contains one Jupyter notebook with 16 code cells (including one empty cell). It does not include the dataset, model checkpoint, dependency lockfile or source license. The notebook is retained privately pending redistribution clearance.
+The supplied ZIP contains one Jupyter notebook with 16 code cells (including one empty cell). It does not include the dataset, model checkpoint, dependency lockfile or source license. The notebook code is published at [notebooks/Pneumonia_Classification.ipynb](../notebooks/Pneumonia_Classification.ipynb) at the repository maintainer's direction, with stored outputs cleared.
 
 ## Recorded pipeline
 
