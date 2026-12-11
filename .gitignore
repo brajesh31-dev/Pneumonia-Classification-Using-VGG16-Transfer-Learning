@@ -1,0 +1,39 @@
+# Python and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Secrets and dataset
+.env
+.env.*
+!.env.example
+kaggle.json
+.kaggle/
+chest_xray/
+data/raw/
+data/processed/
+*.zip
+
+# Generated model artifacts
+*.keras
+*.h5
+*.hdf5
+*.ckpt*
+saved_model/
+checkpoints/
+runs/
+logs/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
