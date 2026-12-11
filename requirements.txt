@@ -3,6 +3,6 @@ tensorflow>=2.16,<2.21
 numpy>=1.26,<2.3
 scikit-learn>=1.5,<2
 matplotlib>=3.8,<4
-pillow>=10,<13
+pillow>=13.0.0,<14
 jupyterlab>=4.6.7,<5
 seaborn>=0.13,<1
