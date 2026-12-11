@@ -2,7 +2,7 @@
 
 ## Source inventory and rights
 
-The supplied archive contains an unlicensed notebook with stored outputs, including image visualizations. Absence of a license is not permission to redistribute. Establish the right to publish the notebook and its outputs before adding them to this public repository.
+The supplied archive contains an unlicensed notebook with stored outputs, including image visualizations. Absence of a license is not permission to redistribute. The repository maintainer requested publication of the supplied notebook code. It has been added with stored outputs cleared; no license grant is inferred, and redistribution rights for embedded image outputs remain unverified.
 
 Brajesh Kumar is the repository maintainer. Apply MIT licensing to code and documentation only when the relevant rights are established. Do not use an MIT notice to override dataset, pretrained-weight, dependency or other third-party terms.
 
@@ -21,4 +21,4 @@ The experiment references the Kaggle Chest X-Ray Images (Pneumonia) dataset. Rev
 - Applicable security findings and dependency updates reviewed.
 - No unique unmerged work lost during branch cleanup.
 
-No public source release, clinical deployment or model artifact is authorized by this foundation alone.
+The notebook upload does not establish permission to relicense the source, publish medical image outputs, or distribute model artifacts. Clinical deployment is outside project scope.
