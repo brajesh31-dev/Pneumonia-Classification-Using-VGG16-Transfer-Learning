@@ -20,7 +20,7 @@ jobs:
           node --check site/app.js
           cp results/baseline_history.csv site/baseline_history.csv
           touch site/.nojekyll
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
