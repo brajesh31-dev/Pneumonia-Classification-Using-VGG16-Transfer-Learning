@@ -12,7 +12,7 @@
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-VGG16-FF6F00)
 [![License scope](https://img.shields.io/badge/License-MIT%20(scope)-2e8b57)](LICENSE_SCOPE.md)
 
-[Notebook](notebooks/Pneumonia_Classification.ipynb) · [Architecture](docs/ARCHITECTURE.md) · [Results](docs/RESULTS.md) · [Training guide](docs/TRAINING.md) · [Deployment](docs/DEPLOYMENT.md)
+[Live showcase](https://brajesh31-dev.github.io/Pneumonia-Classification-Using-VGG16-Transfer-Learning/) · [Notebook](notebooks/Pneumonia_Classification.ipynb) · [Architecture](docs/ARCHITECTURE.md) · [Results](docs/RESULTS.md) · [Training guide](docs/TRAINING.md) · [Deployment](docs/DEPLOYMENT.md)
 
 </div>
 
@@ -175,7 +175,7 @@ Generated artifacts remain local. The repository does not ship trained checkpoin
 
 ## Research showcase
 
-The static site in site/ presents the original experiment history, classification report, architecture and limitations. Accuracy/loss controls and an accessible data table expose the recorded values. There is no upload interface, clinical inference or backend. GitHub Pages configuration is included; consult [deployment instructions](docs/DEPLOYMENT.md) for setup and verification. A live URL is not asserted until deployment succeeds.
+The static site in site/ presents the original experiment history, classification report, architecture and limitations. Accuracy/loss controls and an accessible data table expose the recorded values. There is no upload interface, clinical inference or backend. GitHub Pages configuration is included; consult [deployment instructions](docs/DEPLOYMENT.md) for setup and verification. The [live research showcase](https://brajesh31-dev.github.io/Pneumonia-Classification-Using-VGG16-Transfer-Learning/) has been deployed through GitHub Pages. Desktop and mobile Chromium checks passed in [run 48837418227](https://github.com/brajesh31-dev/Pneumonia-Classification-Using-VGG16-Transfer-Learning/actions/runs/48837418227); subsequent revisions require their own verification.
 
 ## Repository structure
 
