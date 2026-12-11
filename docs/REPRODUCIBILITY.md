@@ -35,4 +35,4 @@ Three unit tests passed locally on synthetic byte fixtures: missing layout, dupl
 
 Preserve the recorded rescaling baseline and compare a separately configured VGG16 preprocessing experiment. Record dependency versions, random seed, split manifest, checkpoint selection and evaluation outputs. A 16-image validation set is too limited for strong model-selection claims. Check patient grouping and duplicate images before constructing any replacement validation split; do not use the test set for tuning.
 
-The original notebook and stored image outputs remain unpublished pending source-rights clearance. No dataset, weights or live inference are available here.
+The baseline notebook code is published with stored outputs cleared; original image outputs remain unpublished. No dataset, weights or live inference are available here.
