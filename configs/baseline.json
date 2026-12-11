@@ -1,0 +1,49 @@
+{
+  "status": "recorded-not-reproduced",
+  "dataset": {
+    "root": "chest_xray",
+    "partitions": {
+      "train": 5216,
+      "val": 16,
+      "test": 624
+    }
+  },
+  "input": {
+    "height": 224,
+    "width": 224,
+    "channels": 3,
+    "rescale": 0.00392156862745098
+  },
+  "training": {
+    "batch_size": 32,
+    "epochs": 30,
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "loss": "binary_crossentropy",
+    "rotation_range": 20,
+    "zoom_range": 0.2,
+    "horizontal_flip": true,
+    "seed": null
+  },
+  "model": {
+    "backbone": "VGG16",
+    "weights": "imagenet",
+    "include_top": false,
+    "backbone_trainable": false,
+    "head": [
+      "Flatten",
+      "Dense(512, relu)",
+      "Dropout(0.5)",
+      "Dense(1, sigmoid)"
+    ]
+  },
+  "evaluation": {
+    "shuffle": false,
+    "threshold": 0.5,
+    "comparison": ">",
+    "logged_test_accuracy": 0.9231,
+    "logged_test_loss": 0.2509,
+    "final_logged_training_accuracy": 0.9739,
+    "final_logged_validation_accuracy": 0.8125
+  }
+}
