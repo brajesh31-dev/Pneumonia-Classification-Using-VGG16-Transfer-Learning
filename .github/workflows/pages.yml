@@ -21,7 +21,7 @@ jobs:
           cp results/baseline_history.csv site/baseline_history.csv
           touch site/.nojekyll
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
   deploy:
