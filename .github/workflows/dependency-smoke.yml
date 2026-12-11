@@ -1,0 +1,50 @@
+name: Research dependency compatibility
+on:
+  push:
+    branches: [main]
+    paths:
+      - requirements.txt
+      - scripts/train.py
+      - .github/workflows/dependency-smoke.yml
+  pull_request:
+    paths:
+      - requirements.txt
+      - scripts/train.py
+      - .github/workflows/dependency-smoke.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Resolve and install declared dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Verify installed research libraries and random-weight VGG16 forward pass
+        env:
+          CUDA_VISIBLE_DEVICES: '-1'
+        run: |
+          python - <<'PY'
+          import numpy as np
+          import tensorflow as tf
+          import sklearn, matplotlib, seaborn, PIL
+          from tensorflow.keras.preprocessing.image import ImageDataGenerator
+          base = tf.keras.applications.VGG16(weights=None, include_top=False, input_shape=(224,224,3))
+          base.trainable = False
+          x = tf.keras.layers.Flatten()(base.output)
+          x = tf.keras.layers.Dense(512, activation='relu')(x)
+          x = tf.keras.layers.Dropout(0.5)(x)
+          model = tf.keras.Model(base.input, tf.keras.layers.Dense(1, activation='sigmoid')(x))
+          y = model(np.zeros((1,224,224,3), dtype=np.float32), training=False).numpy()
+          assert y.shape == (1,1) and np.isfinite(y).all()
+          assert (y >= 0).all() and (y <= 1).all()
+          print('Random-weight synthetic forward pass passed; no trained model or clinical result.')
+          PY
+          python scripts/train.py --help
