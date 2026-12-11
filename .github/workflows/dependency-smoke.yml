@@ -34,8 +34,21 @@ jobs:
           python - <<'PY'
           import numpy as np
           import tensorflow as tf
-          import sklearn, matplotlib, seaborn, PIL
+          import sklearn, matplotlib, seaborn, PIL, jupyterlab
+          from PIL import Image
+          import tempfile
+          from pathlib import Path
           from tensorflow.keras.preprocessing.image import ImageDataGenerator
+          with tempfile.TemporaryDirectory() as tmp:
+              root = Path(tmp)
+              for i, label in enumerate(('NORMAL', 'PNEUMONIA')):
+                  folder = root / label
+                  folder.mkdir()
+                  Image.new('RGB', (32, 32), (i*100, 20, 30)).save(folder / 'fixture.png')
+              gen = ImageDataGenerator(rescale=1/255).flow_from_directory(root, target_size=(224,224), batch_size=2, classes=['NORMAL','PNEUMONIA'], class_mode='binary', shuffle=False)
+              images, labels = next(gen)
+              assert images.shape == (2,224,224,3) and labels.tolist() == [0.0,1.0]
+              assert np.isfinite(images).all()
           base = tf.keras.applications.VGG16(weights=None, include_top=False, input_shape=(224,224,3))
           base.trainable = False
           x = tf.keras.layers.Flatten()(base.output)
