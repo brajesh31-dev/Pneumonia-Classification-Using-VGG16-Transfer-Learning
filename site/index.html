@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="VGG16 transfer learning research: recorded chest X-ray classification experiments, learning curves, dataset limitations and reproducibility.">
+<meta name="author" content="Brajesh Kumar">
+<meta property="og:title" content="Pneumonia Classification | VGG16 Transfer Learning">
+<meta property="og:description" content="A transparent research showcase of a recorded VGG16 experiment. Not a diagnostic service.">
+<title>Pneumonia Classification | VGG16 Transfer Learning</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="#main"><span class="mark" aria-hidden="true">V16</span> VGG16 / Research</a><nav aria-label="Main"><a href="#results">Results</a><a href="#method">Method</a><a href="#limitations">Limitations</a></nav></header>
+<main id="main">
+<section class="hero">
+<div><p class="eyebrow">COMPUTER VISION • TRANSFER LEARNING</p><h1>Chest X-ray classification.<br><em>Evidence first.</em></h1><p>A research record of pneumonia classification using a frozen VGG16 feature extractor and a binary classification head.</p><div class="actions"><a class="primary" href="#results">Explore recorded results</a><a class="secondary" href="https://github.com/brajesh31-dev/Pneumonia-Classification-Using-VGG16-Transfer-Learning">Source repository</a></div></div>
+<aside class="hero-card"><p class="eyebrow">EXPERIMENT 01 / HISTORICAL</p><div class="number">92.31<span>%</span></div><p>Logged test accuracy</p><hr><p>624 test images · 30 logged epochs</p><p class="muted">Not independently reproduced. No live inference or image upload.</p></aside>
+</section>
+<div class="notice" role="note"><strong>Research only.</strong> Not a medical device. Do not use these results for diagnosis or treatment.</div>
+<section id="results"><p class="eyebrow">01 / EXPERIMENT RECORD</p><h2>Results in context</h2><div class="metrics"><article><span>Training images</span><strong>5,216</strong></article><article><span>Validation images</span><strong>16</strong></article><article><span>Test images</span><strong>624</strong></article><article><span>Final train accuracy</span><strong>97.39%</strong></article></div>
+<div class="panel"><div class="panel-head"><div><h3>Learning curves</h3><p class="muted">Recorded notebook epoch summaries</p></div><div class="switch" role="group" aria-label="Curve metric"><button type="button" id="accuracy" aria-pressed="true">Accuracy</button><button type="button" id="loss" aria-pressed="false">Loss</button></div></div><svg id="chart" viewBox="0 0 680 280" role="img" aria-label="Training and validation accuracy by epoch"><text x="30" y="50">Loading recorded history…</text></svg><p class="legend"><span>Training</span><span>Validation</span></p><p id="chart-status" role="status">Historical values, not a new experiment.</p><details><summary>Accessible data table</summary><div class="table-wrap"><table><caption>Recorded epoch metrics</caption><thead><tr><th scope="col">Epoch</th><th scope="col">Train acc.</th><th scope="col">Val. acc.</th><th scope="col">Train loss</th><th scope="col">Val. loss</th></tr></thead><tbody id="history-table"></tbody></table></div></details><noscript>JavaScript is required for the chart. See the source repository's results CSV.</noscript></div>
+<div class="panel"><h3>Recorded classification report</h3><div class="table-wrap"><table><thead><tr><th scope="col">Class</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Support</th></tr></thead><tbody><tr><th scope="row">Normal</th><td>0.91</td><td>0.88</td><td>0.90</td><td>234</td></tr><tr><th scope="row">Pneumonia</th><td>0.93</td><td>0.95</td><td>0.94</td><td>390</td></tr></tbody></table></div><p class="muted">Rounded historical report; not clinical sensitivity estimates for other populations.</p></div></section>
+<section id="method"><p class="eyebrow">02 / METHOD</p><h2>Architecture</h2><div class="pipeline"><article><b>01</b><h3>Input</h3><p>224 × 224 RGB</p></article><article><b>02</b><h3>VGG16</h3><p>Frozen convolutional base</p></article><article><b>03</b><h3>Head</h3><p>Flatten · Dense 512 · Dropout</p></article><article><b>04</b><h3>Output</h3><p>Sigmoid · Fixed 0.5 threshold</p></article></div><p>Training and evaluation run locally. The enhanced script supports a separate VGG16 preprocessing comparison and validation-loss checkpoint selection. No new training metrics are claimed.</p><a href="https://github.com/brajesh31-dev/Pneumonia-Classification-Using-VGG16-Transfer-Learning/blob/main/docs/TRAINING.md">Read the training guide</a></section>
+<section id="limitations"><p class="eyebrow">03 / RESPONSIBLE RESEARCH</p><h2>What the results cannot establish</h2><div class="limits"><article><h3>Small validation split</h3><p>One image changes validation accuracy by 6.25 percentage points.</p></article><article><h3>Generalization</h3><p>Patient independence, external validation and calibration are unverified.</p></article><article><h3>Reproducibility</h3><p>No dataset or trained checkpoint is included; the supplied logs are historical.</p></article></div></section>
+</main><footer>Research repository maintained by Brajesh Kumar. <a href="https://github.com/brajesh31-dev/Pneumonia-Classification-Using-VGG16-Transfer-Learning">Documentation &amp; source</a></footer>
+</body></html>
