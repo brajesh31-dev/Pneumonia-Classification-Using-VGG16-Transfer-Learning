@@ -2,26 +2,28 @@
 
 ## Verified evidence
 
-- Research checks passed on e5467148a0c0a40c0ee73a0b43360c91816b1ee0, run 48836587579: compilation, five helper tests, notebook/history checks and JavaScript syntax.
-- Pages run 48836586685 on that commit prepared the static artifact successfully, but configure-pages failed with "Get Pages site failed" / HTTP 404. Repository Pages is not enabled. No deployed URL or live browser verification is claimed.
-- PR #2 setup-python v7 passed its research check (run 48836108255) and was squash merged. Recheck the latest main revision.
-- CodeQL succeeded on earlier main revisions; final revision results and native alert lists must be reviewed separately.
+- Research checks and CodeQL passed on ca12c4154f0a44084072af5ae2a0a84d9c07f675 (runs 48836875100 and 48836874864).
+- Pages was enabled after the initial configuration error. Run 48836874964 succeeded on attempt 2. A subsequent deployment on 8589e381b49bb0c1920333e03c4e2bfeb6f145bf also succeeded (run 48837376299).
+- PR #2 setup-python v7 was merged after its research check passed.
+- PR #3 checkout v7 was merged after research checks and CodeQL passed on 6040fea2e8e4e38785bde7de1ab6c02ce9b638eb.
+- PR #7 seaborn was closed after reviewing the single lower-bound change: the current range already admits 0.13.2. This does not dismiss security alerts.
+- Original ZIP training and test progress logs were rechecked: 30 epoch summaries, test accuracy 0.9231 and loss 0.2509. These remain historical results.
+
+## Additional verification
+
+The new Research dependency compatibility workflow installs requirements, runs pip check and checks a random-weight VGG16 forward pass on a synthetic array. It does not train on the dataset. The Pages workflow now includes a Chromium verification job for the public research showcase at 1440x900 and 390x844. It checks HTTP success, graph toggles, accessible data table, overflow and page errors. New checks must complete successfully before being marked passed.
 
 ## Dependency review
 
-All eight original Dependabot diffs were inspected. PR #2 was accepted after its actual setup-python check passed. PR #3 changes checkout in CI and Pages; CI passed but Pages deployment is blocked. PRs #1, #4 and #5 change Pages actions and require actual Pages validation. PRs #6 and #8 replace TensorFlow and NumPy version ranges; the helper workflow does not install these dependencies, so a green check does not establish compatibility. PR #7 increases the seaborn lower bound; the current range already admits 0.13.2, but actual installation compatibility must be confirmed. Do not merge or close these merely to achieve a zero-PR count.
+PRs #1, #4 and #5 change Pages actions; validate actual deployment before accepting updates. PRs #6 and #8 change TensorFlow and NumPy ranges; require dependency resolution and compatibility checks on their current revisions. PR #9 raises the JupyterLab minimum to a release whose notes describe security patches: prioritize review and verify package compatibility. PR #10 changes Pillow to a new major version; verify compatibility. Do not treat the lightweight helper CI alone as sufficient evidence for dependency upgrades.
 
-## Required administrative actions
+## Remaining administrative and release gates
 
-1. Enable Pages with GitHub Actions as source in Settings → Pages, then rerun the Pages workflow on final main.
-2. Update About to accurately describe historical VGG16 results and static showcase; do not advertise Grad-CAM or live inference.
-3. Set relevant topics and the homepage only after verifying the live Pages URL.
-4. Review native CodeQL, dependency and secret-scanning alerts; fix or document findings.
-5. Finish dependency review and safely clean branches, preserving unique changes. Keep main as the sole branch at release.
-6. Verify desktop/mobile live browser behavior and all final-commit checks.
-7. Confirm source-license scope before releasing the supplied notebook. The root MIT license is scoped as described in LICENSE_SCOPE.md.
-8. Publish a release only when the required gates are satisfied.
+1. Verify current main's Pages deployment and live Chromium checks.
+2. Update About to accurately describe historical VGG16 results and static showcase; do not advertise Grad-CAM or live inference. Set relevant topics and homepage.
+3. Review native CodeQL, dependency and secret-scanning alerts; fix or document findings.
+4. Resolve remaining dependency PRs, preserving any unique work and retaining only main after safe branch cleanup.
+5. Confirm source-license scope before releasing the supplied notebook. The root MIT license is scoped as described in LICENSE_SCOPE.md.
+6. Publish only after the required final-commit checks and release gates are satisfied.
 
-## Research limitation
-
-The dataset and TensorFlow runtime were not available in the working environment. No enhanced model training, live inference, or explainability experiment has been verified. The static website is a historical-results showcase. Native repository settings, branch deletion and publishing a release are not exposed through the connected GitHub operations used here.
+The connected GitHub tools do not expose settings mutation, native alert listing, branch deletion or release publication. No real-data TensorFlow training or clinical validation has been performed. The showcase presents historical aggregate results only.
