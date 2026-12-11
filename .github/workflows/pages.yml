@@ -2,7 +2,6 @@ name: GitHub Pages research showcase
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'results/baseline_history.csv', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
