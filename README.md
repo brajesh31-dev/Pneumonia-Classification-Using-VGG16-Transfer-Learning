@@ -2,7 +2,7 @@
 
 A computer-vision research project exploring binary classification of chest X-ray images using a pretrained VGG16 convolutional network and a custom classification head.
 
-> **Status:** Repository foundation. The supplied notebook has been inspected, but the original source and image outputs are not yet published. No independently trained model or live inference service is available.
+> **Status:** Baseline notebook is available at [notebooks/Pneumonia_Classification.ipynb](notebooks/Pneumonia_Classification.ipynb), with saved outputs cleared. No independently trained model or live inference service is available.
 
 > **Research use only:** This project is not a medical device or diagnostic service. It must not be used for clinical decisions.
 
