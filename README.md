@@ -190,7 +190,7 @@ scripts/         Dataset audit, training, plotting
 site/            Static research showcase
 tests/           Synthetic utility regression tests
 README.md        Project overview and navigation
-LICENSE          MIT license for eligible original additions
+LICENSE          MIT license for original project software and documentation
 LICENSE_SCOPE.md Licensing boundaries
 ```
 
@@ -233,4 +233,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
 Maintained by **[Brajesh Kumar](https://github.com/brajesh31-dev)** · [Portfolio](https://brajesh31.com)
 
-The MIT license names Brajesh Kumar and covers eligible original contributions; the supplied notebook, dataset, pretrained weights and dependencies retain their respective rights and terms. See [LICENSE](LICENSE) and [LICENSE_SCOPE.md](LICENSE_SCOPE.md).
+The MIT license names Brajesh Kumar and covers his original project software and documentation, including his original notebook code. The external dataset, pretrained weights, and dependencies remain under their own terms. See [LICENSE](LICENSE) and [LICENSE_SCOPE.md](LICENSE_SCOPE.md).
