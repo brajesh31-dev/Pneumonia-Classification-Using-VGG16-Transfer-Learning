@@ -20,3 +20,18 @@ The CSV contains aggregate statistics only, with no image pixels, patient identi
 ## Limitations
 
 No patient-level split verification, external evaluation, calibration or clinical validation has been performed. The data itself is not available in the archive. No model has been retrained as part of this documentation phase.
+
+## How to read the chart
+
+Start with the number of cases behind a metric, then the metric itself. The epoch chart uses training and validation aggregates; the final test accuracy is a different value from a different split. The best historical validation epoch is not a guarantee that a checkpoint was saved at that epoch or that it generalized better.
+
+```mermaid
+flowchart LR
+    L["Historical 30-epoch log"] --> C["Aggregate CSV"]
+    C --> P["Static chart and accessible table"]
+    T["Separate historical test summary"] --> M["Reported test accuracy and loss"]
+    P --> E["Read with split size and known limitations"]
+    M --> E
+```
+
+If a chart point looks unusually high or low, compare its epoch and split with the table and the original aggregate series rather than inferring a missing patient-level record. The public files have no per-image predictions. A change to the chart or documentation must not silently revise the numbers. A future independently evaluated run should be documented separately.
