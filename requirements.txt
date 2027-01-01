@@ -1,6 +1,6 @@
 # Python 3.11 or 3.12 recommended; compatibility must be verified on target OS.
 tensorflow>=2.22.0,<2.23
-numpy>=1.26,<2.3
+numpy>=2.6.0,<2.7
 scikit-learn>=1.9.1,<2
 matplotlib>=3.11.2,<4
 pillow>=13.0.0,<14
